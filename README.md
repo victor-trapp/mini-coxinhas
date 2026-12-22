@@ -1,6 +1,12 @@
+<div align="center">
+
 # Mini Coxinhas
 
 **Pequenas no tamanho, gigantes no sabor.**
+
+<img src="docs/demo.gif" alt="Gravação do site da Mini Coxinhas: a página inicial, o cardápio com os cards virando e o contato" width="900">
+
+</div>
 
 Site da Mini Coxinhas, de Lauro Müller, Santa Catarina. Mini coxinhas, pastéis e salgadinhos feitos com carinho, perfeitos para festa, reunião ou aquele lanche rápido que salva o dia.
 
