@@ -1,16 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ── Base ───────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+  /* Anchor jumps land below the fixed header (mt-4 + h-16) */
+  scroll-padding-top: 5rem;
+  overscroll-behavior-y: none;
   scrollbar-width: none;
-}
-
-html::-webkit-scrollbar {
-  display: none;
 }
 
 body {
@@ -19,8 +17,41 @@ body {
   scrollbar-width: none;
 }
 
-body::-webkit-scrollbar {
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(217, 119, 6, 0.2);
+}
+
+/* Subtle grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
 }
 
 /* ── Preloader ──────────────────────────────────── */
@@ -56,7 +87,7 @@ body::-webkit-scrollbar {
   to { transform: rotate(360deg); }
 }
 
-/* ── Nav pill entrance ──────────────────────────── */
+/* ── Header ─────────────────────────────────────── */
 .nav-pill {
   animation: navSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
@@ -66,35 +97,13 @@ body::-webkit-scrollbar {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Nav link hover pill background */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 8px;
-  background: white;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 250ms ease, transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  z-index: -1;
-}
-.nav-link:hover::after {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* ── Mobile drawer slide-in ─────────────────────── */
 .mobile-drawer {
   animation: drawerIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes drawerIn {
   from { transform: translateX(100%); opacity: 0.6; }
-  to   { transform: translateX(0);   opacity: 1; }
+  to   { transform: translateX(0); opacity: 1; }
 }
 
 .drawer-link {
@@ -106,7 +115,7 @@ body::-webkit-scrollbar {
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* ── Hero overlay ───────────────────────────────── */
+/* ── Hero ───────────────────────────────────────── */
 .hero-overlay-warm {
   background:
     radial-gradient(1000px 600px at 10% 30%, rgba(217, 119, 6, 0.18), transparent 60%),
@@ -114,41 +123,25 @@ body::-webkit-scrollbar {
     linear-gradient(to top, rgba(250, 248, 244, 0.96), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.1));
 }
 
-/* ── Hero entrance animations ───────────────────── */
-.hero-logo-anim {
-  animation: heroLogoIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.hero-text-anim {
-  animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-}
-.hero-text-anim-delay {
-  animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
-}
-.hero-cta-anim {
-  animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
-}
+.hero-logo-anim      { animation: heroLogoIn 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-text-anim      { animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+.hero-text-anim-delay { animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+.hero-cta-anim       { animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+.scroll-cta          { animation: heroTextIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both; }
 
 @keyframes heroLogoIn {
   from { opacity: 0; transform: translateY(24px) scale(0.92); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
+
 @keyframes heroTextIn {
   from { opacity: 0; transform: translateY(32px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Scroll CTA ─────────────────────────────────── */
-.scroll-cta {
-  animation: heroTextIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
-}
-
 /* Two stacked chevrons cascade-pulse downward */
-.scroll-chevron svg:first-child {
-  animation: chevronPulse 1.8s ease-in-out infinite;
-}
-.scroll-chevron svg:last-child {
-  animation: chevronPulse 1.8s ease-in-out 0.28s infinite;
-}
+.scroll-chevron svg:first-child { animation: chevronPulse 1.8s ease-in-out infinite; }
+.scroll-chevron svg:last-child  { animation: chevronPulse 1.8s ease-in-out 0.28s infinite; }
 
 @keyframes chevronPulse {
   0%   { opacity: 0.25; transform: translateY(-3px); }
@@ -156,76 +149,74 @@ body::-webkit-scrollbar {
   100% { opacity: 0.25; transform: translateY(5px); }
 }
 
-/* ── Marquee strip ──────────────────────────────── */
-.marquee-track {
-  animation: marquee 22s linear infinite;
-  width: max-content;
+/* ── Scroll reveal (see components/Reveal.tsx) ──── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-33.333%); }
-}
-
-/* ── No scrollbar ───────────────────────────────── */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  scroll-snap-type: x mandatory;
+.reveal[data-reveal='left']  { transform: translateX(-32px); }
+.reveal[data-reveal='right'] { transform: translateX(32px); }
+.reveal[data-reveal='card']  { transform: translateY(40px); transition-duration: 0.5s; }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
-/* ── Tap highlight reset ────────────────────────── */
-* {
-  -webkit-tap-highlight-color: transparent;
+/* ── Flip cards (see components/FlipCard.tsx) ───── */
+.flip-card-stage {
+  /* Deep enough that the near edge stays inside the track's padding mid-flip */
+  perspective: 2000px;
 }
 
-::selection {
-  background: rgba(217, 119, 6, 0.2);
-}
-
-/* ── Subtle grain overlay ───────────────────────── */
-body::before {
-  content: '';
-  position: fixed;
+.flip-card-inner {
+  position: absolute;
   inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-header, main, footer {
-  position: relative;
-  z-index: 1;
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
-/* ── WhatsApp FAB spring hover ──────────────────── */
+.flip-card-back,
+.flip-card[aria-pressed='true'] .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Hover-flip only for real mouse pointers; touch devices flip on tap instead */
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* ── WhatsApp FAB ───────────────────────────────── */
 .whatsapp-fab {
   transition:
     transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 200ms ease,
     box-shadow 200ms ease;
+  /* Clear the iPhone home indicator / notch */
+  bottom: max(1.5rem, calc(1rem + env(safe-area-inset-bottom)));
+  right: max(1.5rem, env(safe-area-inset-right));
 }
 
-/* ── iPhone safe areas ───────── */
-@supports (padding: max(0px)) {
-
-  .whatsapp-fab {
-    bottom: max(1.5rem, calc(1rem + env(safe-area-inset-bottom)));
-    right: max(1.5rem, env(safe-area-inset-right));
+/* ── Reduced motion ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-/* ── Prevent iOS rubber-band overscroll ─────────── */
-html {
-  overscroll-behavior-y: none;
-}
-
-@media (max-width: 360px) {
-  h1 { font-size: clamp(1.75rem, 9vw, 2.5rem) !important; }
-}
-
-/* ── Touch: cards respond to click (not hover) ──── */
-@media (hover: none) and (pointer: coarse) {
 }

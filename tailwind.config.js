@@ -3,19 +3,12 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      colors: {
-        brand: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12'
-        }
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif']
+      },
+      boxShadow: {
+        card: '0 12px 40px -16px rgba(217, 119, 6, 0.3)',
+        panel: '0 20px 60px -20px rgba(217, 119, 6, 0.2)'
       }
     }
   },
